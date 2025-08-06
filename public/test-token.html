@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Token Debug - FoodConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>🔧 Token Debug</h1>
+        <p>Debug your authentication token</p>
+    </header>
+    
+    <div class="form-container">
+        <h2>Token Information</h2>
+        <div id="tokenInfo"></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;">
+            <button onclick="testToken()">Test Token</button>
+            <button onclick="clearStorage()" style="background: linear-gradient(135deg, var(--text-muted) 0%, #666666 100%);">Clear Storage</button>
+        </div>
+        <div class="text-center mt-2">
+            <a href="index.html" style="color: var(--primary-color); text-decoration: none; font-weight: 500;">← Back to Home</a>
+        </div>
+    </div>
+    
+    <script>
+        function displayTokenInfo() {
+            const token = localStorage.getItem('token');
+            const role = localStorage.getItem('role');
+            const userId = localStorage.getItem('userId');
+            
+            document.getElementById('tokenInfo').innerHTML = `
+                <div class="card">
+                    <h3>Stored Information</h3>
+                    <p><strong>Token:</strong> ${token ? 'Present' : 'Missing'}</p>
+                    <p><strong>Role:</strong> ${role || 'Not set'}</p>
+                    <p><strong>User ID:</strong> ${userId || 'Not set'}</p>
+                    <p><strong>Token Value:</strong> <code style="word-break: break-all; font-size: 0.8rem;">${token || 'No token'}</code></p>
+                </div>
+            `;
+        }
+        
+        async function testToken() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert('No token found');
+                return;
+            }
+            
+            try {
+                const res = await fetch('http://localhost:3000/api/auth/verify', {
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    }
+                });
+                
+                const result = await res.json();
+                alert('Token test result: ' + JSON.stringify(result, null, 2));
+            } catch (err) {
+                alert('Token test failed: ' + err.message);
+            }
+        }
+        
+        function clearStorage() {
+            localStorage.clear();
+            displayTokenInfo();
+            alert('Storage cleared');
+        }
+        
+        // Display info on page load
+        displayTokenInfo();
+    </script>
+</body>
+</html> 

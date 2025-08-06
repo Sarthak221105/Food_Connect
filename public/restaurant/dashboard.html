@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant Dashboard - FoodConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <h1>🏪 Restaurant Dashboard</h1>
+        <p>Manage your food donations and track your impact</p>
+    </header>
+    
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2>Post Leftover Food</h2>
+            <button onclick="logout()" style="background: linear-gradient(135deg, var(--text-muted) 0%, #666666 100%); padding: 0.5rem 1rem; font-size: 0.9rem;">Logout</button>
+        </div>
+        
+        <form id="foodForm" class="card">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                <div>
+                    <label for="description">Food Description</label>
+                    <input type="text" id="description" placeholder="e.g., Fresh bread, cooked rice, vegetables" required />
+                </div>
+                <div>
+                    <label for="quantity">Quantity</label>
+                    <input type="text" id="quantity" placeholder="e.g., 10 kg, 20 pieces" required />
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div>
+                    <label for="expiryTime">Expiry Time</label>
+                    <input type="datetime-local" id="expiryTime" required />
+                </div>
+                <div>
+                    <label for="location">Pickup Location</label>
+                    <input type="text" id="location" placeholder="Restaurant address or pickup point" required />
+                </div>
+            </div>
+            
+            <div style="margin-top: 1rem;">
+                <label for="contact">Contact Information</label>
+                <input type="text" id="contact" placeholder="Phone number or email for coordination" required />
+            </div>
+            
+            <button type="submit" style="width: 100%; margin-top: 1.5rem;">Post Food Donation</button>
+        </form>
+        
+        <h2 style="margin-top: 3rem;">My Food Posts</h2>
+        <div id="myPosts"></div>
+    </div>
+    
+    <script src="dashboard.js"></script>
+    <script>
+        function logout() {
+            localStorage.clear();
+            window.location.href = '/login.html';
+        }
+    </script>
+</body>
+
+</html>

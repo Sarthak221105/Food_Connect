@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FoodConnect - Connecting Food with People</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <h1>🍽️ FoodConnect</h1>
+        <p>Connecting surplus food with people who need it</p>
+    </header>
+
+    <div class="container fade-in">
+        <h2>Welcome to FoodConnect</h2>
+        <p class="text-center text-muted mb-3">
+            Join our mission to reduce food waste and help communities in need. 
+            Whether you're a restaurant with surplus food or an NGO looking to help, 
+            FoodConnect makes it easy to connect and make a difference.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <div class="card slide-up">
+                <h3>🏪 For Restaurants</h3>
+                <p>Have surplus food? Don't let it go to waste! Post your available food items and connect with local NGOs who can distribute it to people in need.</p>
+                <ul style="margin: 1rem 0; padding-left: 1.5rem;">
+                    <li>Easy food posting</li>
+                    <li>Real-time updates</li>
+                    <li>Track your impact</li>
+                    <li>Help your community</li>
+                </ul>
+                <a href="login.html" style="text-decoration: none;">
+                    <button style="width: 100%;">Login as Restaurant</button>
+                </a>
+            </div>
+
+            <div class="card slide-up">
+                <h3>🤝 For NGOs</h3>
+                <p>Looking for food donations? Browse available food posts from local restaurants and coordinate pickups to help feed people in your community.</p>
+                <ul style="margin: 1rem 0; padding-left: 1.5rem;">
+                    <li>Browse available food</li>
+                    <li>Contact restaurants</li>
+                    <li>Coordinate pickups</li>
+                    <li>Make a difference</li>
+                </ul>
+                <a href="login.html" style="text-decoration: none;">
+                    <button style="width: 100%;">Login as NGO</button>
+                </a>
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <p class="text-muted">New to FoodConnect?</p>
+            <a href="register.html" style="text-decoration: none;">
+                <button style="background: linear-gradient(135deg, var(--success-color) 0%, #00c853 100%);">Create Account</button>
+            </a>
+        </div>
+
+        <div class="card mt-3" style="background: linear-gradient(135deg, rgba(203, 32, 45, 0.05) 0%, rgba(0, 166, 81, 0.05) 100%); border: 1px solid rgba(203, 32, 45, 0.1);">
+            <h3 style="color: var(--primary-color); text-align: center;">Our Impact</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; text-align: center;">
+                <div>
+                    <h4 style="color: var(--primary-color); margin: 0;">100+</h4>
+                    <p style="margin: 0; color: var(--text-light);">Restaurants</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--success-color); margin: 0;">50+</h4>
+                    <p style="margin: 0; color: var(--text-light);">NGOs</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--warning-color); margin: 0;">1000+</h4>
+                    <p style="margin: 0; color: var(--text-light);">Meals Shared</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
